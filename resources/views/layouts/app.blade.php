@@ -8,8 +8,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] },
-            colors: { brand: { DEFAULT: '#2ed42e', dark: '#2ed42e', light: '#d1fae5' } } } } }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { DEFAULT: '#16a34a', dark: '#15803d', light: '#dcfce7' }
+                    }
+                }
+            }
+        }
     </script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -20,12 +28,13 @@
     $isNasabah = auth()->user()->role === 'nasabah';
     $menu = $isNasabah ? [
         ['nasabah.dashboard', 'Dashboard', 'nasabah.dashboard', '▣'],
-        ['nasabah.riwayat', 'Riwayat Setoran', 'nasabah.riwayat*', '↺'],
+        ['nasabah.riwayat', 'Riwayat Tabungan', 'nasabah.riwayat*', '↺'],
         ['profile', 'Profil', 'profile*', '☺'],
     ] : [
         ['dashboard', 'Dashboard', 'dashboard', '▣'],
-        ['transactions.create', 'Input Transaksi', 'transactions.create', '🛒'],
-        ['transactions.index', 'Riwayat Transaksi', 'transactions.index', '↺'],
+        ['transactions.create', 'Input Setoran', 'transactions.create', '🛒'],
+        ['withdrawals.index', 'Tarik Saldo', 'withdrawals.*', '💸'],
+        ['transactions.index', 'Riwayat Setoran', 'transactions.index', '↺'],
         ['master', 'Data Master', 'master*', '☰'],
         ['reports', 'Laporan', 'reports', '▤'],
         ['profile', 'Profil', 'profile*', '☺'],
@@ -41,7 +50,7 @@
         <nav class="space-y-1 flex-1">
             @foreach ($menu as [$route, $label, $pattern, $icon])
                 @php $active = $pattern === 'master*' ? $inMaster : request()->routeIs($pattern); @endphp
-                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium {{ $active ? 'bg-white/15' : 'hover:bg-white/10' }}">
+                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium {{ $active ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">
                     <span class="w-4 text-center">{{ $icon }}</span>{{ $label }}
                 </a>
             @endforeach
