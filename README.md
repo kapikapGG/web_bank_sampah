@@ -11,7 +11,7 @@ Atur `.env` (database), lalu:
 php artisan migrate --seed
 php artisan serve
 ```
-Login: `petugas01@banksampah.id` / `password`
+Login: `petugas01@banksampah.id` / `petugas01`
 
 ## Catatan
 - Tailwind, Alpine.js, Chart.js dimuat via CDN (tanpa build npm).
